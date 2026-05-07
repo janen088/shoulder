@@ -1,0 +1,15 @@
+{
+  "name": "肩膀弹响康复指南",
+  "short_name": "肩膀康复",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f2ec",
+  "theme_color": "#8b6914",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

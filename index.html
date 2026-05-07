@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+<title>上肢联动03｜肩膀弹响损伤，先恢复关节空间</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f5f2ec">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f5f2ec;--text:#3d3530;--sub:#7a6d63;--accent:#c49a3c;--accent-soft:rgba(196,154,60,0.1);--card:#faf8f4;--border:#e8e2d9;--dark:#2a2420}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+section{padding:48px 0}
+h1{font-size:clamp(1.5rem,5vw,2.2rem);font-weight:700;line-height:1.35}
+h2{font-size:clamp(1.2rem,4vw,1.6rem);font-weight:700;margin-bottom:8px}
+p{margin-bottom:10px;font-size:.95rem}
+.fade{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}.fade.v{opacity:1;transform:none}
+
+/* Hero */
+.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:60px 0 40px}
+.hero .tag{display:inline-block;font-size:.75rem;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:20px;padding:4px 12px;margin-bottom:16px}
+.hero h1{margin-bottom:16px}
+.hero .desc{color:var(--sub);font-size:1rem;max-width:440px;margin:0 auto}
+.hero .arrow{margin-top:32px;font-size:1.4rem;color:var(--accent);animation:bob 2s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* Knowledge section */
+.know{background:var(--card);border-radius:16px;padding:24px 20px;margin-bottom:24px}
+.know p{font-size:.93rem;color:#5a4f47;margin-bottom:8px}
+.know p:last-child{margin-bottom:0}
+
+.emphasis{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:16px 18px;margin:20px 0;font-size:.93rem;line-height:1.85;color:var(--text)}
+.emphasis strong{color:var(--accent)}
+
+/* Step cards */
+.step-section{border-top:1px solid var(--border);padding-top:48px}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--accent);color:#fff;font-size:.8rem;font-weight:700;border-radius:50%;margin-bottom:10px}
+.step-title{margin-bottom:4px}
+.step-desc{color:var(--sub);margin-bottom:16px}
+.action-label{font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:6px}
+.action-detail{font-size:.9rem;color:#5a4f47;line-height:1.8;margin-bottom:16px}
+
+/* Video player */
+.player{position:relative;background:var(--dark);border-radius:12px;overflow:hidden;margin:16px 0}
+.player video{display:block;width:100%;height:auto}
+
+/* Coach mode */
+.coach-btn{display:block;width:100%;padding:14px;border:none;border-radius:10px;font-size:1rem;font-weight:600;cursor:pointer;transition:all .2s;margin:12px 0}
+.coach-btn.start{background:var(--accent);color:#fff}
+.coach-btn.start:active{transform:scale(0.97);opacity:.9}
+.coach-btn.stop{background:var(--card);color:var(--sub);border:1px solid var(--border)}
+
+.coach-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(42,36,32,0.75);opacity:0;pointer-events:none;transition:opacity .3s;border-radius:12px}
+.coach-overlay.active{opacity:1;pointer-events:auto}
+.coach-text{color:#fff;font-size:1.15rem;font-weight:600;text-align:center;padding:0 20px;line-height:1.6;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.coach-sub{color:rgba(255,255,255,.7);font-size:.85rem;margin-top:8px}
+
+/* Progress ring */
+.ring-wrap{position:relative;width:64px;height:64px;margin-bottom:14px}
+.ring-wrap svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.2);stroke-width:4}
+.ring-fg{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .1s linear}
+
+/* Compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:480px){.compare{grid-template-columns:1fr}}
+.cmp{background:var(--card);border-radius:8px;padding:12px 14px;border:1px solid var(--border);font-size:.85rem}
+.cmp.bad{border-left:3px solid #c0392b}.cmp.good{border-left:3px solid #27ae60}
+.cmp h4{font-size:.75rem;color:#999;margin-bottom:4px;font-weight:600}
+.cmp li{list-style:none;padding:3px 0}
+
+/* Check section */
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:480px){.check-grid{grid-template-columns:1fr}}
+.check-item{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:18px 14px;text-align:center;cursor:pointer;transition:all .15s}
+.check-item:active{transform:scale(0.97)}
+.check-item .icon{font-size:1.6rem;margin-bottom:4px}
+.check-item p{font-size:.88rem;margin:0;font-weight:500}
+.check-item .hint{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:.83rem;color:var(--sub);text-align:left}
+.check-item.open .hint{display:block}
+.check-item.open{border-color:var(--accent)}
+
+.footer{text-align:center;padding:32px 20px 48px;font-size:.83rem;color:#9b8e84}
+.footer .closing{font-size:.95rem;color:var(--text);font-weight:600;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero fade"><div class="wrap">
+<span class="tag">上肢联动 03</span>
+<h1>肩膀弹响损伤<br>先恢复关节空间</h1>
+<p class="desc">肩关节是球窝结构，大臂本应在关节窝里丝滑自转。长期久坐办公玩手机，肩膀常年内旋，关节囊越缩越紧。一抬手、向后发力，骨头转不动，就会硬顶软骨，造成肩关节损伤。</p>
+<div class="arrow">↓</div>
+</div></section>
+
+<!-- KNOWLEDGE -->
+<section class="fade"><div class="wrap">
+<div class="know">
+<p>肌肉是外层，关节囊才是肩膀最里面的硬件。只要关节囊紧缩粘连，就会一直弹响磨骨头。</p>
+<p>只拉表层肌肉，不同步调整内部空间，反而容易掩盖问题，造成长期磨损和急性损伤。</p>
+</div>
+<div class="emphasis">
+<strong>越是这种深层调整，越不能靠惯性和下意识。</strong><br>
+要慢速无痛的原地旋转，意识要专注。感受一点点把关节空间，原地稳定的慢慢撑开。
+</div>
+<p style="text-align:center;color:var(--sub);font-size:.9rem;margin-top:20px">三步解决改善思路 ↓</p>
+</div></section>
+
+<!-- STEP 1 -->
+<section class="step-section fade" id="s1"><div class="wrap">
+<div class="step-num">1</div>
+<h2 class="step-title">撑开深层关节空间</h2>
+<p class="step-desc">不要甩胳膊绕肩，就在原地拧毛巾一样，从肩膀根部慢慢旋开紧绷的关节囊，把基础活动空间松出来。</p>
+<p class="action-label">推荐动作：站姿大臂轴向拧转</p>
+<p class="action-detail">单臂平举与肩同高，胳膊伸直握拳；全程不耸肩，从肩膀根部发力，缓慢向内拧到极限、再向外转到极限。动作放慢，感觉深处酸胀发热就对了。</p>
+
+<div class="player" id="player1">
+<video id="v1" loop muted playsinline controls>
+<source src="scene1.mp4" type="video/mp4">
+</video>
+<div class="coach-overlay" id="co1">
+<div class="ring-wrap"><svg width="64" height="64"><circle class="ring-bg" cx="32" cy="32" r="28"/><circle class="ring-fg" id="ring1" cx="32" cy="32" r="28" stroke-dasharray="175.9" stroke-dashoffset="0"/></svg></div>
+<div class="coach-text" id="ct1">准备好了吗？</div>
+<div class="coach-sub" id="cs1">点击开始跟练</div>
+</div>
+</div>
+<button class="coach-btn start" id="btn1" onclick="toggleCoach(1)">开始跟练</button>
+
+<div class="compare">
+<div class="cmp bad"><h4>✕ 别这样</h4><ul>
+<li>✕ 只转手腕，上臂不动</li>
+<li>✕ 甩胳膊绕肩，靠惯性</li>
+<li>✕ 耸肩代偿，说明在偷力</li></ul></div>
+<div class="cmp good"><h4>✓ 这样做</h4><ul>
+<li>✓ 从肩膀根部发力，原地慢转</li>
+<li>✓ 极慢、有控制、全程专注</li>
+<li>✓ 深处酸胀发热 = 有效</li></ul></div>
+</div>
+</div></section>
+
+<!-- STEP 2 -->
+<section class="step-section fade" id="s2"><div class="wrap">
+<div class="step-num">2</div>
+<h2 class="step-title">恢复肩膀正常活动轨迹</h2>
+<p class="step-desc">避免腰椎胸椎代偿，用慢速画圈顺着肩膀本身轨迹，把卡顿的位置一点点揉顺。</p>
+<p class="action-label">推荐动作：侧卧肩关节画圆</p>
+<p class="action-detail">侧卧，下方手枕在头下，上方手伸直，慢慢向远画圈；转到头顶往后走时，大拇指朝下顺势内旋，别硬顶硬掰，跟着关节角度慢慢走就行。</p>
+
+<div class="player" id="player2">
+<video id="v2" loop muted playsinline controls>
+<source src="scene2.mp4" type="video/mp4">
+</video>
+<div class="coach-overlay" id="co2">
+<div class="ring-wrap"><svg width="64" height="64"><circle class="ring-bg" cx="32" cy="32" r="28"/><circle class="ring-fg" id="ring2" cx="32" cy="32" r="28" stroke-dasharray="175.9" stroke-dashoffset="0"/></svg></div>
+<div class="coach-text" id="ct2">准备好了吗？</div>
+<div class="coach-sub" id="cs2">点击开始跟练</div>
+</div>
+</div>
+<button class="coach-btn start" id="btn2" onclick="toggleCoach(2)">开始跟练</button>
+
+<div class="compare">
+<div class="cmp bad"><h4>✕ 别这样</h4><ul>
+<li>✕ 身体跟着扭，腰椎代偿</li>
+<li>✕ 卡住了硬掰硬顶</li></ul></div>
+<div class="cmp good"><h4>✓ 这样做</h4><ul>
+<li>✓ 身体完全不动，只有手臂画</li>
+<li>✓ 卡顿处放慢，跟着关节走</li></ul></div>
+</div>
+</div></section>
+
+<!-- STEP 3 -->
+<section class="step-section fade" id="s3"><div class="wrap">
+<div class="step-num">3</div>
+<h2 class="step-title">固化正确关节发力</h2>
+<p class="step-desc">把练熟的肩膀旋转感，用到推拉训练和生活发力里，顺着关节自然角度转动，避免骨头硬碰硬。</p>
+
+<div class="check-grid">
+<div class="check-item" onclick="this.classList.toggle('open')">
+<div class="icon">✅</div>
+<p>顺滑无响</p>
+<div class="hint">发力时无弹响、无刺痛、肩里顺滑不卡就是对的。每天 5 分钟保持，关节空间会越来越通透。</div>
+</div>
+<div class="check-item" onclick="this.classList.toggle('open')">
+<div class="icon">⚠️</div>
+<p>还有卡顿隐痛</p>
+<div class="hint">退回<a href="#s1" style="color:var(--accent)">第一步</a>多做拧转扩容。关节空间是一点点撑开的，别急。</div>
+</div>
+</div>
+</div></section>
+
+<div class="footer fade">
+<p class="closing">慢慢来。关节空间是一点点撑开的。</p>
+<p>内容仅供参考，持续疼痛请就医</p>
+</div>
+
+<script>
+// Fade in on scroll
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')})},{threshold:0.12});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+
+// Coach mode for Step 1
+const phases1=[
+  {text:"单臂平举，与肩同高\n胳膊伸直，握拳",sub:"准备姿势",dur:4000},
+  {text:"从肩膀根部发力\n慢慢向内拧…",sub:"不急，越慢越好",dur:7000},
+  {text:"快到极限了…\n不要急，感受深处在转动",sub:"",dur:3000},
+  {text:"停住\n感受深处酸胀发热",sub:"这就是关节囊在被撑开",dur:3500},
+  {text:"现在慢慢向外转…",sub:"同样的速度，同样专注",dur:7000},
+  {text:"到极限了…停住",sub:"酸胀发热 = 有效",dur:3500},
+  {text:"很好，放下休息",sub:"准备下一组",dur:3000},
+];
+// Coach mode for Step 2
+const phases2=[
+  {text:"侧卧，下方手枕头下\n上方手伸直",sub:"准备姿势",dur:4000},
+  {text:"慢慢向前伸出…\n开始画圈",sub:"越远越好",dur:4000},
+  {text:"往头顶方向慢慢划过去",sub:"",dur:4000},
+  {text:"转到后面…\n大拇指顺势朝下",sub:"别硬掰，跟着关节走",dur:4000},
+  {text:"如果有卡顿\n放慢速度揉过去",sub:"不硬顶",dur:4000},
+  {text:"回到起点…继续",sub:"身体不动，只有手臂画",dur:3000},
+];
+
+let coaches={};
+const CIRC=175.9;
+
+function toggleCoach(n){
+  if(coaches[n]&&coaches[n].running){stopCoach(n);return;}
+  startCoach(n);
+}
+
+function startCoach(n){
+  const overlay=document.getElementById('co'+n);
+  const btn=document.getElementById('btn'+n);
+  const vid=document.getElementById('v'+n);
+  const phases=n===1?phases1:phases2;
+  overlay.classList.add('active');
+  btn.textContent='停止跟练';btn.className='coach-btn stop';
+  vid.currentTime=0;vid.play();
+  coaches[n]={running:true,phase:0,startTime:0,raf:0};
+  coaches[n].startTime=performance.now();
+  runPhase(n,0);
+}
+
+function runPhase(n,idx){
+  const c=coaches[n];if(!c||!c.running)return;
+  const phases=n===1?phases1:phases2;
+  if(idx>=phases.length){idx=0;} // loop
+  c.phase=idx;
+  const p=phases[idx];
+  document.getElementById('ct'+n).textContent=p.text;
+  document.getElementById('cs'+n).textContent=p.sub;
+  const ring=document.getElementById('ring'+n);
+  const start=performance.now();
+  function tick(){
+    if(!coaches[n]||!coaches[n].running)return;
+    const elapsed=performance.now()-start;
+    const progress=Math.min(elapsed/p.dur,1);
+    ring.style.strokeDashoffset=CIRC*(1-progress);
+    if(progress<1){coaches[n].raf=requestAnimationFrame(tick);}
+    else{runPhase(n,idx+1);}
+  }
+  ring.style.strokeDashoffset=CIRC;
+  coaches[n].raf=requestAnimationFrame(tick);
+}
+
+function stopCoach(n){
+  const c=coaches[n];if(c){c.running=false;cancelAnimationFrame(c.raf);}
+  document.getElementById('co'+n).classList.remove('active');
+  const btn=document.getElementById('btn'+n);
+  btn.textContent='开始跟练';btn.className='coach-btn start';
+  document.getElementById('v'+n).pause();
+}
+</script>
+</body>
+</html>
